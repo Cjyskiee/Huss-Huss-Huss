@@ -39,8 +39,8 @@ size = Vector3(0.2, 4, 16)
 material = SubResource("StandardMaterial3D_jyhfs")
 
 [node name="WallFront" type="CSGBox3D" parent="workshop" unique_id=112263520]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 4)
-size = Vector3(8, 4, 0.2)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 8)
+size = Vector3(12, 4, 0.2)
 material = SubResource("StandardMaterial3D_0wfyh")
 
 [node name="WallBack" type="CSGBox3D" parent="workshop" unique_id=1993997428]
@@ -54,10 +54,10 @@ size = Vector3(12, 0.2, 16)
 material = SubResource("StandardMaterial3D_lfkbx")
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=1642543365]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 1)
 
 [node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=1755813959]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 0)
-light_energy = 2.535
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+light_energy = 4.436
 light_indirect_energy = 3.377
 light_volumetric_fog_energy = 0.925
