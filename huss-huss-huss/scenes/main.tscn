@@ -1,0 +1,63 @@
+[gd_scene format=3 uid="uid://c6nom5epn5oyx"]
+
+[ext_resource type="Texture2D" uid="uid://5osxqyr34s0t" path="res://assets/pictures/logwall.jpg" id="1_o5qli"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_sgp6g"]
+albedo_texture = ExtResource("1_o5qli")
+uv1_scale = Vector3(4, 2, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jyhfs"]
+albedo_texture = ExtResource("1_o5qli")
+uv1_scale = Vector3(4, 2, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0wfyh"]
+albedo_texture = ExtResource("1_o5qli")
+uv1_scale = Vector3(4, 2, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_sugp2"]
+albedo_texture = ExtResource("1_o5qli")
+uv1_scale = Vector3(4, 2, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lfkbx"]
+
+[node name="main" type="Node3D" unique_id=65032573]
+
+[node name="workshop" type="Node3D" parent="." unique_id=980070215]
+
+[node name="floor" type="CSGBox3D" parent="workshop" unique_id=877622021]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
+size = Vector3(12, 0.2, 16)
+
+[node name="WallRight" type="CSGBox3D" parent="workshop" unique_id=142721994]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 2, 0)
+size = Vector3(0.2, 4, 16)
+material = SubResource("StandardMaterial3D_sgp6g")
+
+[node name="WallLeft" type="CSGBox3D" parent="workshop" unique_id=896542851]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 2, 0)
+size = Vector3(0.2, 4, 16)
+material = SubResource("StandardMaterial3D_jyhfs")
+
+[node name="WallFront" type="CSGBox3D" parent="workshop" unique_id=112263520]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 4)
+size = Vector3(8, 4, 0.2)
+material = SubResource("StandardMaterial3D_0wfyh")
+
+[node name="WallBack" type="CSGBox3D" parent="workshop" unique_id=1993997428]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, -8)
+size = Vector3(12, 4, 0.2)
+material = SubResource("StandardMaterial3D_sugp2")
+
+[node name="ceiling" type="CSGBox3D" parent="workshop" unique_id=1004339017]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.1, 0)
+size = Vector3(12, 0.2, 16)
+material = SubResource("StandardMaterial3D_lfkbx")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1642543365]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0)
+
+[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=1755813959]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 0)
+light_energy = 2.535
+light_indirect_energy = 3.377
+light_volumetric_fog_energy = 0.925
