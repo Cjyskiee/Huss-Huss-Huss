@@ -141,7 +141,7 @@ offset_left = -44.5
 offset_right = 44.5
 offset_bottom = 63.0
 grow_horizontal = 2
-theme_override_constants/separation = 60
+theme_override_constants/separation = 500
 
 [node name="Key1" type="Label" parent="UI/Sequence" unique_id=1662734121]
 layout_mode = 2

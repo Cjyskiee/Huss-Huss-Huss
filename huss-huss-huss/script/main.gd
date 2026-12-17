@@ -133,10 +133,10 @@ func update_score():
 func progress_mode():
 	if score >= 10:
 		hold_time = 0.1
-		time_limit = 3.0
+		time_limit = 2.0
 	elif score >= 5:
 		hold_time = 0.3
-		time_limit = 4.0
+		time_limit = 3.0
 	else:
 		hold_time = 0.5
 		time_limit = 5.0
