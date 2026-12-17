@@ -1,5 +1,7 @@
 extends Node3D
 
+@onready var Hcontainer: HBoxContainer = $UI/Sequence
+
 var score = 0
 @onready var score_label = $UI/Scorer/scorer
 var sequence = []
@@ -132,9 +134,11 @@ func update_score():
 
 func progress_mode():
 	if score >= 10:
+		Hcontainer.add_theme_constant_override("separation", 500)
 		hold_time = 0.1
-		time_limit = 2.0
+		time_limit = 3.0
 	elif score >= 5:
+		Hcontainer.position = Vector2(450,170)
 		hold_time = 0.3
 		time_limit = 3.0
 	else:

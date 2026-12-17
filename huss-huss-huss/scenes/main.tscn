@@ -137,11 +137,12 @@ light_volumetric_fog_energy = 0.925
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
-offset_left = -44.5
-offset_right = 44.5
-offset_bottom = 63.0
+offset_left = -76.0
+offset_top = 170.0
+offset_right = 47.0
+offset_bottom = 253.0
 grow_horizontal = 2
-theme_override_constants/separation = 500
+theme_override_constants/separation = 60
 
 [node name="Key1" type="Label" parent="UI/Sequence" unique_id=1662734121]
 layout_mode = 2
