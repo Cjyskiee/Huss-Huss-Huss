@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Huss-Huss-Huss"
-run/main_scene="uid://c6nom5epn5oyx"
+run/main_scene="uid://bdadwfvd0c046"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
 
