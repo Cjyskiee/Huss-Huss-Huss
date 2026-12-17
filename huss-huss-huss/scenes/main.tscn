@@ -85,7 +85,7 @@ size = Vector3(4, 0.3, 1.5)
 material = SubResource("StandardMaterial3D_o5qli")
 
 [node name="Box" type="CSGBox3D" parent="workshop" unique_id=1561000739]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3, -0.7)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.500291, 1.3, -0.7)
 size = Vector3(0.3, 0.3, 0.3)
 material = SubResource("StandardMaterial3D_tbgi4")
 
@@ -98,7 +98,7 @@ size = Vector3(0.3, 0.02, 0.3)
 material = SubResource("StandardMaterial3D_tefeu")
 
 [node name="Lid" type="Node3D" parent="workshop/Box" unique_id=1007162187]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.16, -0.07)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5907558, -0.06999999)
 
 [node name="CSGBox3D" type="CSGBox3D" parent="workshop/Box/Lid" unique_id=79110666]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.075)
@@ -110,7 +110,7 @@ transform = Transform3D(-4.3711385e-08, 1, 0, -0.99999994, -4.371139e-08, 0, 0, 
 
 [node name="CSGBox3D" type="CSGBox3D" parent="workshop/Box/LeftPivot" unique_id=1793369073]
 transform = Transform3D(0.9999988, 0, 0, 0, 1, 0, 0, 0, 0.9999988, 0.010660067, 0.0010000467, 0)
-size = Vector3(-0.5, 0.02, 0.3)
+size = Vector3(0.5, 0.02, 0.3)
 material = SubResource("StandardMaterial3D_tipki")
 
 [node name="RightPivot" type="Node3D" parent="workshop/Box" unique_id=2085724654]
@@ -130,3 +130,53 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 0)
 light_energy = 4.436
 light_indirect_energy = 3.377
 light_volumetric_fog_energy = 0.925
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=1644255996]
+
+[node name="Sequence" type="HBoxContainer" parent="UI" unique_id=2032908636]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -44.5
+offset_right = 44.5
+offset_bottom = 63.0
+grow_horizontal = 2
+theme_override_constants/separation = 60
+
+[node name="Key1" type="Label" parent="UI/Sequence" unique_id=1662734121]
+layout_mode = 2
+theme_override_font_sizes/font_size = 60
+
+[node name="Key2" type="Label" parent="UI/Sequence" unique_id=1392703630]
+layout_mode = 2
+theme_override_font_sizes/font_size = 60
+
+[node name="Key3" type="Label" parent="UI/Sequence" unique_id=1711031396]
+layout_mode = 2
+theme_override_font_sizes/font_size = 60
+
+[node name="Scorer" type="HBoxContainer" parent="UI" unique_id=924441136]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -40.0
+offset_bottom = 40.0
+grow_horizontal = 0
+
+[node name="scorer" type="Label" parent="UI/Scorer" unique_id=2072253922]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+
+[node name="Timer" type="Label" parent="UI" unique_id=1861174445]
+offset_right = 40.0
+offset_bottom = 23.0
+theme_override_font_sizes/font_size = 25
+
+[node name="Mistakes" type="Label" parent="UI" unique_id=1289065020]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -23.0
+offset_right = 40.0
+grow_vertical = 0
+theme_override_font_sizes/font_size = 25
