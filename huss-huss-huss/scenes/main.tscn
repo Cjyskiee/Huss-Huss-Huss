@@ -1,6 +1,10 @@
 [gd_scene format=3 uid="uid://c6nom5epn5oyx"]
 
 [ext_resource type="Texture2D" uid="uid://5osxqyr34s0t" path="res://assets/pictures/logwall.jpg" id="1_o5qli"]
+[ext_resource type="Script" uid="uid://dvso6ine266ji" path="res://script/main.gd" id="1_tbgi4"]
+[ext_resource type="Texture2D" uid="uid://dgsvs5ddspk6d" path="res://assets/pictures/tablelog.jpg" id="2_0wfyh"]
+[ext_resource type="Texture2D" uid="uid://lin2eymkqh28" path="res://assets/pictures/cardboard-texture.jpg" id="3_sugp2"]
+[ext_resource type="Texture2D" uid="uid://dpnhukts18cdl" path="res://assets/pictures/wrapper.jpg" id="4_jyhfs"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_sgp6g"]
 albedo_texture = ExtResource("1_o5qli")
@@ -20,7 +24,29 @@ uv1_scale = Vector3(4, 2, 1)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lfkbx"]
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_o5qli"]
+albedo_texture = ExtResource("2_0wfyh")
+uv1_scale = Vector3(2, 1, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tbgi4"]
+albedo_texture = ExtResource("3_sugp2")
+uv1_scale = Vector3(0.5, 0.5, 1)
+uv2_scale = Vector3(0.5, 0.5, 0.5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tefeu"]
+albedo_texture = ExtResource("4_jyhfs")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_o6xl0"]
+albedo_texture = ExtResource("4_jyhfs")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tipki"]
+albedo_texture = ExtResource("4_jyhfs")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_85g3d"]
+albedo_texture = ExtResource("4_jyhfs")
+
 [node name="main" type="Node3D" unique_id=65032573]
+script = ExtResource("1_tbgi4")
 
 [node name="workshop" type="Node3D" parent="." unique_id=980070215]
 
@@ -53,11 +79,54 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.1, 0)
 size = Vector3(12, 0.2, 16)
 material = SubResource("StandardMaterial3D_lfkbx")
 
+[node name="table" type="CSGBox3D" parent="workshop" unique_id=1031544642]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.01072818, 0.9944174, -0.4981963)
+size = Vector3(4, 0.3, 1.5)
+material = SubResource("StandardMaterial3D_o5qli")
+
+[node name="Box" type="CSGBox3D" parent="workshop" unique_id=1561000739]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3, -0.7)
+size = Vector3(0.3, 0.3, 0.3)
+material = SubResource("StandardMaterial3D_tbgi4")
+
+[node name="FrontPivot" type="Node3D" parent="workshop/Box" unique_id=531201469]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, -0.1, 0.15)
+
+[node name="CSGBox3D" type="CSGBox3D" parent="workshop/Box/FrontPivot" unique_id=1551139306]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.11286163)
+size = Vector3(0.3, 0.02, 0.3)
+material = SubResource("StandardMaterial3D_tefeu")
+
+[node name="Lid" type="Node3D" parent="workshop/Box" unique_id=1007162187]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.16, -0.07)
+
+[node name="CSGBox3D" type="CSGBox3D" parent="workshop/Box/Lid" unique_id=79110666]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.075)
+size = Vector3(0.3, 0.02, 0.3)
+material = SubResource("StandardMaterial3D_o6xl0")
+
+[node name="LeftPivot" type="Node3D" parent="workshop/Box" unique_id=1710603579]
+transform = Transform3D(-4.3711385e-08, 1, 0, -0.99999994, -4.371139e-08, 0, 0, 0, 0.99999994, -0.15525308, -0.0944258, 0.004104674)
+
+[node name="CSGBox3D" type="CSGBox3D" parent="workshop/Box/LeftPivot" unique_id=1793369073]
+transform = Transform3D(0.9999988, 0, 0, 0, 1, 0, 0, 0, 0.9999988, 0.010660067, 0.0010000467, 0)
+size = Vector3(-0.5, 0.02, 0.3)
+material = SubResource("StandardMaterial3D_tipki")
+
+[node name="RightPivot" type="Node3D" parent="workshop/Box" unique_id=2085724654]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0.15618357, -0.09985721, 0)
+
+[node name="CSGBox3D" type="CSGBox3D" parent="workshop/Box/RightPivot" unique_id=79895093]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.82609e-05, 0, 0)
+size = Vector3(0.5, 0.02, 0.3)
+material = SubResource("StandardMaterial3D_85g3d")
+
 [node name="Camera3D" type="Camera3D" parent="." unique_id=1642543365]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 1)
+transform = Transform3D(1, 0, 0, 0, 0.9396926, 0.34202012, 0, -0.34202012, 0.9396926, 0, 1.6, 0)
+fov = 70.0
 
 [node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=1755813959]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 0)
 light_energy = 4.436
 light_indirect_energy = 3.377
 light_volumetric_fog_energy = 0.925
