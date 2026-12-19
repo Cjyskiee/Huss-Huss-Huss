@@ -1,4 +1,5 @@
 extends Node3D
+@onready var inthistown: AudioStreamPlayer = $inthistown
 @onready var killing: AudioStreamPlayer = $killing
 @onready var bgmusic: AudioStreamPlayer = $Bgmusic
 @onready var door_opening: AudioStreamPlayer = $doorOpening
@@ -39,12 +40,15 @@ func _process(delta: float) -> void:
 		time_out()
 		
 func _ready():
+	inthistown.play()
+	await get_tree().create_timer(3.0).timeout	
 	update_score()
 	await start_new_box()
 	make_sequence()
 	update_mistakes()
 	start_timer()
 	
+
 func play_music():
 	bgmusic.play()
 	
@@ -52,7 +56,7 @@ func make_sequence():
 	var letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
 	sequence.clear()
 	for i in 3:
-		sequence.append(letters[randi() % 26])
+		sequence.append(letters [randi() % 26])
 	progress = 0
 	show_letter()
 	print(sequence)

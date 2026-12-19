@@ -7,9 +7,10 @@
 [ext_resource type="Texture2D" uid="uid://dpnhukts18cdl" path="res://assets/pictures/wrapper.jpg" id="4_jyhfs"]
 [ext_resource type="AudioStream" uid="uid://ddkn863q276rt" path="res://assets/music/202612191317 (2).wav" id="6_85g3d"]
 [ext_resource type="AudioStream" uid="uid://d1g1dmf2o0bc4" path="res://assets/music/soundsforyou-door-creaking-121673.wav" id="7_85g3d"]
-[ext_resource type="AudioStream" path="res://assets/music/randomahhaccount-knife-killing-sound-332841.wav" id="7_choun"]
+[ext_resource type="AudioStream" uid="uid://b7ofgg5popdoc" path="res://assets/music/randomahhaccount-knife-killing-sound-332841.wav" id="7_choun"]
 [ext_resource type="AudioStream" uid="uid://bku67i6lcsnsn" path="res://assets/music/freesound_community-music-box-we-wish-you-a-merry-christmas-79501.wav" id="8_choun"]
 [ext_resource type="PackedScene" uid="uid://dshbeo2dotkgf" path="res://assets/low poly hand asset/Polyarms.glb" id="8_tipki"]
+[ext_resource type="AudioStream" uid="uid://cghmy3rgb1wnj" path="res://assets/music/inthistown.wav" id="10_a8y0u"]
 [ext_resource type="Texture2D" uid="uid://car8e3ajp65xf" path="res://assets/pictures/gift2.png" id="11_trceg"]
 [ext_resource type="Texture2D" uid="uid://d2333htcxwthb" path="res://assets/pictures/gift4.jpg" id="12_a8y0u"]
 [ext_resource type="Texture2D" uid="uid://drv4ngy8pra6" path="res://assets/pictures/gitf.jpg" id="13_jkv2x"]
@@ -290,6 +291,11 @@ stream = ExtResource("7_85g3d")
 
 [node name="Bgmusic" type="AudioStreamPlayer" parent="." unique_id=203257135]
 stream = ExtResource("8_choun")
+autoplay = true
+max_polyphony = 4
+
+[node name="inthistown" type="AudioStreamPlayer" parent="." unique_id=2028409281]
+stream = ExtResource("10_a8y0u")
 autoplay = true
 max_polyphony = 4
 
