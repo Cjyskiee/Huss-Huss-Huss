@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://dk40v8a0sfdiw" path="res://assets/pictures/main meun background.png" id="2_8ln24"]
 [ext_resource type="Texture2D" uid="uid://bwbu04yrmc006" path="res://assets/pictures/buttons.jpg" id="3_rtw2f"]
 [ext_resource type="FontFile" uid="uid://btxha7s0rwamb" path="res://assets/Starborn.ttf" id="4_oa1go"]
+[ext_resource type="AudioStream" uid="uid://bku67i6lcsnsn" path="res://assets/music/freesound_community-music-box-we-wish-you-a-merry-christmas-79501.wav" id="5_8ln24"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_aui74"]
 texture = ExtResource("2_8ln24")
@@ -97,6 +98,10 @@ theme_override_constants/shadow_offset_y = 10
 theme_override_fonts/font = ExtResource("4_oa1go")
 theme_override_font_sizes/font_size = 60
 text = "Box Wrap"
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=144460710]
+stream = ExtResource("5_8ln24")
+autoplay = true
 
 [connection signal="pressed" from="VBoxContainer/Start" to="." method="_on_start_pressed"]
 [connection signal="pressed" from="VBoxContainer/Exit" to="." method="_on_exit_pressed"]

@@ -1,7 +1,12 @@
 extends Node3D
-
+@onready var killing: AudioStreamPlayer = $killing
+@onready var bgmusic: AudioStreamPlayer = $Bgmusic
+@onready var door_opening: AudioStreamPlayer = $doorOpening
+@onready var huss_sound: AudioStreamPlayer = $HussSound
 @onready var Hcontainer: HBoxContainer = $UI/Sequence
-
+@onready var game_over: ColorRect = $UI/GameOver
+@onready var final_score: Label = $UI/GameOver/VBoxContainer/FinalScore
+var isGameOver = false
 var score = 0
 @onready var score_label = $UI/Scorer/scorer
 var sequence = []
@@ -20,9 +25,11 @@ var time_limit = 5.0
 var time_left = 5.0
 var timer_running = false
 var mistakes = 0
-var max_mistakes = 5
+var max_mistakes = 3
+
 @onready var timer_label = $UI/Timer
 @onready var mistakes_label = $UI/Mistakes
+
 func _process(delta: float) -> void:
 	if not timer_running:
 		return
@@ -30,13 +37,17 @@ func _process(delta: float) -> void:
 	timer_label.text = str(snapped(time_left, 0.1))
 	if time_left <= 0:
 		time_out()
+		
 func _ready():
 	update_score()
 	await start_new_box()
 	make_sequence()
 	update_mistakes()
 	start_timer()
-
+	
+func play_music():
+	bgmusic.play()
+	
 func make_sequence():
 	var letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
 	sequence.clear()
@@ -56,6 +67,11 @@ func do_fold(step):
 		close_lid()
 		
 func _unhandled_input(event):
+	if isGameOver:
+		if event is InputEventKey and event.pressed and event.keycode == KEY_SPACE:
+			get_tree().change_scene_to_file("res://scenes/main_menu.tscn")
+		return
+		
 	if not can_type:
 		return
 	
@@ -63,10 +79,10 @@ func _unhandled_input(event):
 		var letter = OS.get_keycode_string(event.keycode)
 		
 		if letter == sequence[progress]:
-
 			do_fold(progress)
 			progress += 1
 			if progress == 3:
+				huss_sound.play()
 				print("Present complete!")
 				score += 1
 				update_score()
@@ -126,19 +142,19 @@ func slide_box(axis, target):
 	
 func start_new_box():
 	open_wrap()
-	$workshop/Box.position.x = box_x   # instantly jump to the left
-	await slide_box("x", 0.0).finished # slide to center, then continue
+	$workshop/Box.position.x = box_x   
+	await slide_box("x", 0.0).finished 
 	
 func update_score():
 	score_label.text = "SCORE: " + str(score)
 
 func progress_mode():
 	if score >= 10:
-		Hcontainer.add_theme_constant_override("separation", 500)
+		Hcontainer.add_theme_constant_override("separation", 470)
 		hold_time = 0.1
 		time_limit = 3.0
 	elif score >= 5:
-		Hcontainer.position = Vector2(450,170)
+		Hcontainer.position = Vector2(450, 170)
 		hold_time = 0.3
 		time_limit = 3.0
 	else:
@@ -150,7 +166,7 @@ func time_out():
 	mistakes += 1
 	update_mistakes()
 	if mistakes >= max_mistakes:
-		game_over()
+		Game_over()
 		return
 	await slide_box("x", 1.6).finished
 	await start_new_box()
@@ -165,6 +181,24 @@ func start_timer():
 	time_left = time_limit
 	timer_running = true
 
-func game_over():
+func santa_Hands():
+	var tween = create_tween()
+	tween.tween_property($PolyarmsL, "position:x", -0.47, 1)
+	tween.tween_property($PolyarmsR, "position:x", 0.47, 1)
+		
+func Game_over():
+	isGameOver = true
 	can_type = false
-	print("KILLED BY SANTA")
+	bgmusic.stop()
+	door_opening.play()
+	await get_tree().create_timer(9.0).timeout
+	santa_Hands()
+	await get_tree().create_timer(3.0).timeout
+	killing.play()
+	await get_tree().create_timer(3.0).timeout
+	var tween = create_tween()
+	final_score.text = "PRESENTS WRAPPED: " + str(score)
+	game_over.modulate.a = 0.0
+	game_over.visible = true
+	tween.tween_property(game_over, "modulate:a", 1.0, 1.0)
+	

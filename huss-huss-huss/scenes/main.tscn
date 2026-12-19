@@ -5,6 +5,14 @@
 [ext_resource type="Texture2D" uid="uid://dgsvs5ddspk6d" path="res://assets/pictures/tablelog.jpg" id="2_0wfyh"]
 [ext_resource type="Texture2D" uid="uid://lin2eymkqh28" path="res://assets/pictures/cardboard-texture.jpg" id="3_sugp2"]
 [ext_resource type="Texture2D" uid="uid://dpnhukts18cdl" path="res://assets/pictures/wrapper.jpg" id="4_jyhfs"]
+[ext_resource type="AudioStream" uid="uid://ddkn863q276rt" path="res://assets/music/202612191317 (2).wav" id="6_85g3d"]
+[ext_resource type="AudioStream" uid="uid://d1g1dmf2o0bc4" path="res://assets/music/soundsforyou-door-creaking-121673.wav" id="7_85g3d"]
+[ext_resource type="AudioStream" path="res://assets/music/randomahhaccount-knife-killing-sound-332841.wav" id="7_choun"]
+[ext_resource type="AudioStream" uid="uid://bku67i6lcsnsn" path="res://assets/music/freesound_community-music-box-we-wish-you-a-merry-christmas-79501.wav" id="8_choun"]
+[ext_resource type="PackedScene" uid="uid://dshbeo2dotkgf" path="res://assets/low poly hand asset/Polyarms.glb" id="8_tipki"]
+[ext_resource type="Texture2D" uid="uid://car8e3ajp65xf" path="res://assets/pictures/gift2.png" id="11_trceg"]
+[ext_resource type="Texture2D" uid="uid://d2333htcxwthb" path="res://assets/pictures/gift4.jpg" id="12_a8y0u"]
+[ext_resource type="Texture2D" uid="uid://drv4ngy8pra6" path="res://assets/pictures/gitf.jpg" id="13_jkv2x"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_sgp6g"]
 albedo_texture = ExtResource("1_o5qli")
@@ -43,6 +51,30 @@ albedo_texture = ExtResource("4_jyhfs")
 albedo_texture = ExtResource("4_jyhfs")
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_85g3d"]
+albedo_texture = ExtResource("4_jyhfs")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_aui74"]
+albedo_color = Color(0, 0.55600154, 0.0037973237, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vicex"]
+albedo_texture = ExtResource("11_trceg")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_77to7"]
+albedo_texture = ExtResource("12_a8y0u")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1pkoy"]
+albedo_texture = ExtResource("13_jkv2x")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_nhfc8"]
+albedo_texture = ExtResource("11_trceg")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6kv6x"]
+albedo_texture = ExtResource("12_a8y0u")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_olta5"]
+albedo_texture = ExtResource("11_trceg")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_trceg"]
 albedo_texture = ExtResource("4_jyhfs")
 
 [node name="main" type="Node3D" unique_id=65032573]
@@ -131,6 +163,34 @@ light_energy = 4.436
 light_indirect_energy = 3.377
 light_volumetric_fog_energy = 0.925
 
+[node name="OmniLight3D2" type="OmniLight3D" parent="." unique_id=1293220935]
+transform = Transform3D(0.99997115, -0.007315611, 0.0020552655, 0.0073066587, 0.99996394, 0.004330137, -0.002086869, -0.0043149944, 0.99998856, 3.4231727, 0.9389472, -5.5701585)
+light_color = Color(1, 1, 0, 1)
+light_energy = 3.01
+light_indirect_energy = 3.377
+light_volumetric_fog_energy = 0.925
+
+[node name="OmniLight3D3" type="OmniLight3D" parent="." unique_id=625699844]
+transform = Transform3D(0.99997115, -0.007315611, 0.0020552655, 0.0073066587, 0.99996394, 0.004330137, -0.002086869, -0.0043149944, 0.99998856, -4.4771156, 2.2421043, -5.5701585)
+light_color = Color(1, 1, 0, 1)
+light_energy = 3.01
+light_indirect_energy = 3.377
+light_volumetric_fog_energy = 0.925
+
+[node name="OmniLight3D4" type="OmniLight3D" parent="." unique_id=1122229364]
+transform = Transform3D(0.99997115, -0.007315611, 0.0020552655, 0.0073066587, 0.99996394, 0.004330137, -0.002086869, -0.0043149944, 0.99998856, -0.9738517, 2.2421043, -5.5701585)
+light_color = Color(1, 1, 0, 1)
+light_energy = 3.01
+light_indirect_energy = 3.377
+light_volumetric_fog_energy = 0.925
+
+[node name="OmniLight3D5" type="OmniLight3D" parent="." unique_id=1889621999]
+transform = Transform3D(0.99997115, -0.007315611, 0.0020552655, 0.0073066587, 0.99996394, 0.004330137, -0.002086869, -0.0043149944, 0.99998856, -0.9738517, 2.2421043, -0.5346656)
+light_color = Color(1, 1, 0, 1)
+light_energy = 3.01
+light_indirect_energy = 3.377
+light_volumetric_fog_energy = 0.925
+
 [node name="UI" type="CanvasLayer" parent="." unique_id=1644255996]
 
 [node name="Sequence" type="HBoxContainer" parent="UI" unique_id=2032908636]
@@ -138,10 +198,10 @@ anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
 offset_left = -76.0
-offset_top = 170.0
 offset_right = 47.0
-offset_bottom = 253.0
+offset_bottom = 83.0
 grow_horizontal = 2
+size_flags_horizontal = 4
 theme_override_constants/separation = 60
 
 [node name="Key1" type="Label" parent="UI/Sequence" unique_id=1662734121]
@@ -181,3 +241,154 @@ offset_top = -23.0
 offset_right = 40.0
 grow_vertical = 0
 theme_override_font_sizes/font_size = 25
+
+[node name="GameOver" type="ColorRect" parent="UI" unique_id=1084344711]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="UI/GameOver" unique_id=1696040476]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -124.5
+offset_top = -48.0
+offset_right = 124.5
+offset_bottom = 48.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Killed" type="Label" parent="UI/GameOver/VBoxContainer" unique_id=1405567161]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0, 0, 1)
+theme_override_font_sizes/font_size = 30
+text = "KILLED BY SANTA"
+
+[node name="FinalScore" type="Label" parent="UI/GameOver/VBoxContainer" unique_id=1234557756]
+layout_mode = 2
+
+[node name="Restart" type="Label" parent="UI/GameOver/VBoxContainer" unique_id=1457167681]
+layout_mode = 2
+theme_override_font_sizes/font_size = 25
+text = "PRESS SPACE TO RESTART"
+
+[node name="HussSound" type="AudioStreamPlayer" parent="." unique_id=526394507]
+stream = ExtResource("6_85g3d")
+
+[node name="killing" type="AudioStreamPlayer" parent="." unique_id=483967813]
+stream = ExtResource("7_choun")
+
+[node name="doorOpening" type="AudioStreamPlayer" parent="." unique_id=373073946]
+stream = ExtResource("7_85g3d")
+
+[node name="Bgmusic" type="AudioStreamPlayer" parent="." unique_id=203257135]
+stream = ExtResource("8_choun")
+autoplay = true
+max_polyphony = 4
+
+[node name="PolyarmsR" parent="." unique_id=1661899008 instance=ExtResource("8_tipki")]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 1.6, 1.092, -0.349)
+
+[node name="PolyarmsL" parent="." unique_id=1834767533 instance=ExtResource("8_tipki")]
+transform = Transform3D(-4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0, 1, -1.6, 1.092, -0.349)
+
+[node name="Design" type="Node3D" parent="." unique_id=1451336434]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, -12)
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="Design" unique_id=1131410545]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.4091885, 0.19299316, 6.2729607)
+radius = 1.5
+height = 0.5
+material = SubResource("StandardMaterial3D_aui74")
+
+[node name="CSGCylinder3D2" type="CSGCylinder3D" parent="Design" unique_id=609865932]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.4091885, 0.6496229, 6.2729607)
+radius = 1.2
+height = 0.5
+material = SubResource("StandardMaterial3D_aui74")
+
+[node name="CSGCylinder3D3" type="CSGCylinder3D" parent="Design" unique_id=33611098]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.4091885, 1.1475275, 6.2729607)
+radius = 1.0
+height = 0.5
+material = SubResource("StandardMaterial3D_aui74")
+
+[node name="CSGCylinder3D4" type="CSGCylinder3D" parent="Design" unique_id=262089987]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.4091885, 1.6067648, 6.2729607)
+radius = 0.7
+height = 0.5
+material = SubResource("StandardMaterial3D_aui74")
+
+[node name="CSGCylinder3D6" type="CSGCylinder3D" parent="Design" unique_id=1718604996]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.4091885, 1.9638782, 6.2729607)
+radius = 0.531
+height = 0.339
+material = SubResource("StandardMaterial3D_aui74")
+
+[node name="CSGCylinder3D7" type="CSGCylinder3D" parent="Design" unique_id=521009249]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.4091885, 2.2314916, 6.2729607)
+radius = 0.36
+height = 0.339
+material = SubResource("StandardMaterial3D_aui74")
+
+[node name="CSGCylinder3D8" type="CSGCylinder3D" parent="Design" unique_id=1423198976]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.4091885, 2.490408, 6.2729607)
+radius = 0.41
+height = 1.233
+cone = true
+material = SubResource("StandardMaterial3D_aui74")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="Design" unique_id=1059135673]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.197833, 0.21453619, 6.4032664)
+size = Vector3(0.5, 0.5, 0.5)
+material = SubResource("StandardMaterial3D_vicex")
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="Design" unique_id=444313397]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.9732811, 0.21453619, 7.041356)
+size = Vector3(0.5, 0.5, 0.5)
+material = SubResource("StandardMaterial3D_77to7")
+
+[node name="CSGBox3D8" type="CSGBox3D" parent="Design" unique_id=313305317]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.174225, 0.37799597, 6.351489)
+size = Vector3(0.8, 0.8, 0.8)
+material = SubResource("StandardMaterial3D_77to7")
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="Design" unique_id=1870150571]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5490873, 0.21453619, 7.5447893)
+size = Vector3(0.5, 0.5, 0.5)
+material = SubResource("StandardMaterial3D_1pkoy")
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="Design" unique_id=631522230]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5490873, 0.51813793, 6.992282)
+size = Vector3(0.5, 0.5, 0.5)
+material = SubResource("StandardMaterial3D_nhfc8")
+
+[node name="CSGBox3D5" type="CSGBox3D" parent="Design" unique_id=1200109406]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.2714987, 0.15702868, 5.886154)
+size = Vector3(0.5, 0.5, 0.5)
+material = SubResource("StandardMaterial3D_6kv6x")
+
+[node name="CSGBox3D6" type="CSGBox3D" parent="Design" unique_id=1835266002]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.0106983, 0.7261252, 6.590764)
+size = Vector3(0.5, 0.5, 0.5)
+material = SubResource("StandardMaterial3D_olta5")
+
+[node name="CSGBox3D7" type="CSGBox3D" parent="Design" unique_id=1061158423]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.732231, 0.7261252, 5.457037)
+material = SubResource("StandardMaterial3D_olta5")
+
+[node name="CSGBox3D9" type="CSGBox3D" parent="Design" unique_id=1499389950]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.759433, 0.20289153, 5.0139284)
+material = SubResource("StandardMaterial3D_trceg")
+
+[node name="CSGBox3D10" type="CSGBox3D" parent="Design" unique_id=1518724775]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.988611, 1.4741185, 5.3959327)
+size = Vector3(0.5, 0.5, 0.5)
+material = SubResource("StandardMaterial3D_trceg")
