@@ -38,10 +38,10 @@ func _process(delta: float) -> void:
 	timer_label.text = str(snapped(time_left, 0.1))
 	if time_left <= 0:
 		time_out()
-		
-func _ready():
+func inthis():
 	inthistown.play()
-	await get_tree().create_timer(3.0).timeout	
+func _ready():	
+	await get_tree().create_timer(3.0).timeout
 	update_score()
 	await start_new_box()
 	make_sequence()
