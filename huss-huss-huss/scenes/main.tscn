@@ -7,7 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://dpnhukts18cdl" path="res://assets/pictures/wrapper.jpg" id="4_jyhfs"]
 [ext_resource type="AudioStream" uid="uid://ddkn863q276rt" path="res://assets/music/202612191317 (2).wav" id="6_85g3d"]
 [ext_resource type="AudioStream" uid="uid://d1g1dmf2o0bc4" path="res://assets/music/soundsforyou-door-creaking-121673.wav" id="7_85g3d"]
-[ext_resource type="AudioStream" uid="uid://b7ofgg5popdoc" path="res://assets/music/randomahhaccount-knife-killing-sound-332841.wav" id="7_choun"]
+[ext_resource type="AudioStream" uid="uid://dy6rqp85yj6bj" path="res://assets/music/randomahhaccount-knife-killing-sound-332841.wav" id="7_choun"]
 [ext_resource type="AudioStream" uid="uid://bku67i6lcsnsn" path="res://assets/music/freesound_community-music-box-we-wish-you-a-merry-christmas-79501.wav" id="8_choun"]
 [ext_resource type="PackedScene" uid="uid://dshbeo2dotkgf" path="res://assets/low poly hand asset/Polyarms.glb" id="8_tipki"]
 [ext_resource type="AudioStream" uid="uid://cghmy3rgb1wnj" path="res://assets/music/inthistown.wav" id="10_a8y0u"]
